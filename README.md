@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Party Games
 
-## Getting Started
+Party Games is a social party web app built with Next.js, React, PartyKit, and MongoDB. It includes both online multiplayer experiences and offline party games for local play.
 
-First, run the development server:
+## Current games
+
+| Game | Mode | Description |
+| --- | --- | --- |
+| Find the Imposter | Online | A real-time multiplayer game where players try to identify the imposter in a group. |
+| Find the Imposter | Offline | A local version of the same game that can be played on one device. |
+| Matchsticks | Offline | A simple party game where players draw matches and try to avoid losing. |
+
+## Local development
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm
+- A MongoDB instance
+- A Gemini API key (required for the Find the Imposter game and other AI-assisted content features)
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Environment variables
+
+Create a `.env.local` file and configure the following variables:
+
+```bash
+MONGODB_URI=your_mongodb_connection_string
+SYSTEM_PASSWORD=optional_admin_password
+GEMINI_API_KEY=your_gemini_api_key
+CRON_SECRET=optional_cron_secret
+NEXT_PUBLIC_APP_URL=http://localhost:3090
+```
+
+### Run locally
+
+Start both the Next.js app and the PartyKit server together:
+
+```bash
+npm run dev:all
+```
+
+This will run:
+
+- Next.js on http://localhost:3090
+- PartyKit for real-time multiplayer support
+
+You can also run them separately:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev:party
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Deploy the web app
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The frontend is a standard Next.js application and can be deployed to Vercel or any Node.js hosting provider.
 
-## Learn More
+Recommended steps:
 
-To learn more about Next.js, take a look at the following resources:
+1. Push your code to GitHub.
+2. Import the repository in Vercel.
+3. Set the same environment variables as above in the Vercel project settings.
+4. Deploy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deploy the PartyKit server
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The realtime game server is managed by PartyKit.
 
-## Deploy on Vercel
+```bash
+npm run deploy:party
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Make sure your PartyKit deployment has the same environment variables configured, especially:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `MONGODB_URI`
+- `GEMINI_API_KEY`
+- `NEXT_PUBLIC_APP_URL`
+
+## Project structure highlights
+
+- `app/` contains the Next.js pages and routes
+- `components/` contains UI components for the games
+- `party/` contains the PartyKit server implementation
+- `lib/` contains shared helpers, MongoDB connection logic, and utilities
+
+## Notes
+
+The online Find the Imposter game uses PartyKit for live room connections, while the offline versions are fully self-contained. If you want to expand the project, the current structure makes it straightforward to add more party games and new multiplayer modes.
